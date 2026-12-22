@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Ratchet: Membaca Assetrix Tanpa Janji Harga</title>
+<meta name="description" content="Penjelasan Bahasa Indonesia tentang koridor harga Assetrix, backing per token, redeem versus close, vote dengan burn, dan batas-batasnya. #AssetrixEarlyBirds">
+<style>
+body{font-family:Georgia,serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.7;color:#17212b;background:#fbfaf7}
+h1,h2{font-family:Arial,sans-serif;line-height:1.25}
+.banner{width:100%;border-radius:12px}
+.byline{display:flex;gap:12px;align-items:center;font-family:Arial,sans-serif;color:#445}
+.byline img{width:44px;height:44px;border-radius:50%}
+a{color:#0b5cad}
+.box{background:#eef4fb;border-left:4px solid #0b5cad;padding:14px 18px;border-radius:8px}
+footer{margin-top:40px;font-size:14px;color:#556}
+</style>
+</head>
+<body>
+<a href="https://assetrix.org/early-birds/"><img class="banner" src="banner.png" alt="Assetrix Early Birds — koridor harga, backing, dan suara holder"></a>
+<h1>Belajar Ratchet: Membaca Assetrix Tanpa Janji Harga</h1>
+<div class="byline"><img src="logo-v.png" alt="Logo V"><span>Oleh <strong>Vmousjr</strong> · riset airdrop, mekanik protokol, dan testnet · #AssetrixEarlyBirds</span></div>
+
+<p>Banyak token dijual dengan cerita bahwa harganya akan naik. Assetrix, protokol yang sedang menyiapkan token ASTRX di Arbitrum One, justru memisahkan tiga harga yang biasanya dicampuradukkan orang: harga mint, harga pasar, dan backing per token. Memahami pemisahan ini adalah kunci membaca seluruh desainnya, karena kesimpulan yang salah biasanya lahir dari mencampur ketiganya.</p>
+
+<h2>Koridor dengan dua tepi yang jujur</h2>
+<p>Harga mint adalah harga menciptakan token baru lewat protokol, dan harga ini dirancang hanya bergerak naik, tidak pernah turun — itulah ratchet-nya. Harga pasar adalah harga di bursa terdesentralisasi, dan harga ini bebas turun. Backing per token adalah cadangan bersama dibagi jumlah token yang beredar. Harga pasar hidup di koridor di antara backing sebagai tepi bawah dan harga mint sebagai tepi atas. Tidak ada satu pun tepi yang menjanjikan harga pasar akan berada di titik tertentu; koridor hanya membatasi ruang geraknya.</p>
+<p>Pada fase pertama, harga mint ditentukan oleh berapa banyak token yang sudah diterbitkan, mulai dari sekitar sepersepuluh sen menuju langit-langit dua ratus dolar pada token keseratus juta. Pada fase kedua, harga mint tumbuh mengikuti waktu dengan laju tangga tahunan, dan holder dapat memilih masuk fase kedua lebih awal lewat vote setelah tahap tertentu. Ratchet yang sama, jam yang berbeda.</p>
+
+<h2>Posisi dulu, token kemudian</h2>
+<p>Menyetor kolateral tidak langsung menciptakan token beredar. Setoran membuat posisi, semacam catatan kepemilikan atas kolateral sendiri pada harga masuknya. Dari posisi itu ada dua pintu keluar yang arahnya berlawanan. Menebus posisi mengembalikan kolateral utuh kepada pemiliknya dan menghancurkan posisinya; tidak ada yang masuk ke cadangan bersama. Menutup posisi justru memasukkan kolateral ke cadangan bersama, dan sebagai gantinya token beredar diterbitkan dengan dukungan dari cadangan itu.</p>
+<p>Perbedaan arah ini penting. Penutupan pada harga di atas backing saat ini menaikkan backing per token untuk semua orang, tidak pernah dikenai biaya, dan memberi kredit voting kepada yang menutup. Penutupan yang akan menurunkan backing dikenai biaya dilusi dan dibatasi volume-nya oleh ambang perlindungan. Jadi protokol membayar perilaku yang memperkuat lantai, dan memajaki perilaku yang melemahkannya.</p>
+
+<h2>Redeem yang netral</h2>
+<p>Holder token beredar dapat menebus tokennya mengambil bagian proporsional dari cadangan, dikurangi biaya penebusan yang tinggal di dalam pool. Karena yang keluar mengambil tepat bagiannya, backing milik yang bertahan tidak berubah, bahkan sedikit membaik karena biaya yang tertinggal. Inilah arti redeem yang netral: keluarnya satu orang bukan alasan lantai orang lain runtuh. Biaya penebusan juga dikalikan faktor yang membesar seiring drawdown backing dari rekornya, secara kontinu, sehingga tidak ada momen tebing yang menguntungkan siapa yang kabur lebih dulu.</p>
+
+<h2>Lantai yang didekati tetapi tidak dilewati</h2>
+<p>Bagian paling tidak biasa adalah perlindungan backing. Backing per token tidak diizinkan turun lebih dari persentase tertentu dari rekor tertingginya; bawaan awalnya 61,8 persen, dan holder dapat memperketatnya lewat vote menjadi 50, 38,2, atau 23,6 persen. Satu penutupan dilutif hanya boleh memakai paling banyak 38,2 persen dari ruang di atas ambang. Akibatnya ruang itu menyusut secara geometris: ambang didekati seperti limit dalam kalkulus, semakin dekat tetapi tidak pernah dilewati. Memecah posisi ke banyak alamat tidak mengubah hasil akhirnya.</p>
+
+<h2>Suara yang dibayar dengan burn</h2>
+<p>Tata kelolanya juga tidak gratis. Vote diberikan dengan membakar ASTRX: token keluar dari peredaran selamanya, sedangkan kolateralnya tetap di pool, sehingga backing yang bertahan naik sedikit setiap kali ada yang memilih. Di samping itu ada kredit voting, diperoleh dari penutupan yang menaikkan backing, tidak dapat dipindahtangankan, tidak punya backing, dan hanya bisa dibelanjakan untuk vote. Kredit ini memisahkan sebagian pengaruh dari kekayaan, karena orang yang sudah membantu semua holder tidak harus membakar token ber-backing juga.</p>
+<p>Daftar hal yang boleh diubah vote bersifat tertutup: biaya-biaya, kedalaman perlindungan backing, cara pengembalian dana, mata uang kolateral yang diterima, laju pertumbuhan fase kedua, dan momen berakhirnya fase pertama. Sebaliknya, tidak ada vote yang dapat menutup penebusan, menurunkan harga mint, atau mengenakan biaya pada penutupan yang menaikkan backing. Parameter diatur holder, pasokan diatur setoran dan penebusan, dan janji intinya berada di luar keduanya.</p>
+
+<h2>Batas yang harus diakui</h2>
+<div class="box">
+<p>Perlindungan ini menjaga backing relatif terhadap cadangan. Jika cadangan berisi aset volatil dan aset itu jatuh, nilai dolar lantainya ikut jatuh. Dengan kolateral stablecoin perlindungan berlaku persis seperti tertulis; dengan kolateral volatil ia melemah mengikuti harga kolateralnya. Harga pasar juga tetap bisa turun di dalam koridor mendekati backing. Dan pengaruh vote tetap sebanding dengan kemampuan seseorang membakar token; kredit voting melunakkannya, bukan menghapusnya.</p>
+</div>
+
+<h2>Cara memeriksa sendiri</h2>
+<p>Sebelum percaya penjelasan siapa pun, termasuk halaman ini, periksa sumber primernya: halaman protokol, koridor harga, perlindungan backing, dan wiki istilah di assetrix.org. Cocokkan tiga angka — harga mint, harga pasar, backing per token — dan tanyakan setiap kali ada klaim: harga yang mana yang sedang dibicarakan? Pertanyaan sederhana itu menyaring sebagian besar kebingungan.</p>
+<p>Halaman ini penjelasan edukasi oleh peserta program <a href="https://assetrix.org/early-birds/">Assetrix Early Birds</a>, bukan saran keuangan dan bukan ajakan membeli apa pun. #AssetrixEarlyBirds</p>
+
+<footer>
+<p>Sumber primer: <a href="https://assetrix.org/protocol/">assetrix.org/protocol</a> · <a href="https://assetrix.org/price-corridor/">assetrix.org/price-corridor</a> · <a href="https://assetrix.org/backing-protection/">assetrix.org/backing-protection</a> · <a href="https://assetrix.org/wiki/">assetrix.org/wiki</a> · <a href="https://assetrix.org/faq/">assetrix.org/faq</a></p>
+</footer>
+</body>
+</html>
